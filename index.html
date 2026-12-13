@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Почта Деда Мороза (Gemini)</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #333;
+    }
+    .letter-container {
+      background: #fffdf7;
+      max-width: 550px;
+      width: 100%;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      border: 4px dashed #c0392b;
+    }
+    h1 {
+      text-align: center;
+      color: #c0392b;
+      margin-top: 0;
+      font-size: 28px;
+    }
+    p.subtitle {
+      text-align: center;
+      color: #555;
+      font-style: italic;
+      margin-bottom: 25px;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #c0392b;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+    .hint-before {
+      background: #fff3cd;
+      border: 1px solid #ffeeba;
+      color: #856404;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-bottom: 15px;
+      text-align: center;
+      line-height: 1.4;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #c0392b;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #a93226;
+    }
+    .info-box {
+      margin-top: 20px;
+      padding: 15px;
+      background: #fdf2e9;
+      border-left: 5px solid #c0392b;
+      border-radius: 6px;
+      display: none;
+      line-height: 1.5;
+      color: #2c3e50;
+    }
+    .info-box a {
+      color: #c0392b;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="letter-container">
+  <h1>❄️ Письмо Деду Морозу ❄️</h1>
+  <p class="subtitle">Напиши свои пожелания и отправь их нейросети Gemini!</p>
+  
+  <form id="santaForm">
+    <div class="form-group">
+      <label for="name">Как тебя зовут?</label>
+      <input type="text" id="name" placeholder="Например: Саша" required>
+    </div>
+    
+    <div class="form-group">
+      <label for="message">Текст твоего письма:</label>
+      <textarea id="message" placeholder="Дорогой Дедушка Мороз! В этом году я..." required></textarea>
+    </div>
+
+    <div class="hint-before">
+      💡 <b>Подсказка:</b> после нажатия кнопки «Отправить» откроется диалог с Gemini — просто нажми там <b>«Вставить»</b> (или <b>Ctrl+V</b>) и отправь сообщение!
+    </div>
+    
+    <button type="submit">✉️ Отправить письмо</button>
+  </form>
+
+  <div id="infoBox" class="info-box">
+    ✅ <b>Письмо скопировано!</b><br>
+    В открывшемся окне нажми <b>«Вставить»</b> в поле ввода и отправь его. Если вкладка не открылась автоматически, <a href="https://google.com" target="_blank">нажми сюда</a>.
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('santaForm');
+  const infoBox = document.getElementById('infoBox');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    const promptForGemini = `Представь, что ты добрый, но с чувством юмора Дед Мороз из Великого Устюга. Ответь по-русски в 3–4 предложениях, обращаясь ко мне по имени и реагируя на смысл письма.\n\nМеня зовут ${name}. Вот моё письмо:\n${message}`;
+
+    try {
+      await navigator.clipboard.writeText(promptForGemini);
+    } catch (err) {
+      console.warn('Не удалось скопировать автоматически:', err);
+    }
+
+    infoBox.style.display = 'block';
+
+    setTimeout(() => {
+      window.open('https://google.com', '_blank');
+    }, 1000);
+  });
+</script>
+
+</body>
+</html>
